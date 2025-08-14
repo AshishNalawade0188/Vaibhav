@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaibhav Pest Control | Industrial Pest Control Services</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Boxicons for icons -->
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+
+  <style>
+    :root{
+      --bg-teal-1:#0db4c9;
+      --bg-teal-2:#0a7f90;
+      --bg-deep:#0b2330;
+      --card:#ffffff;
+      --text:#0f2a34;
+      --muted:#4f7482;
+      --accent:#ff8a3d; /* van orange */
+      --shadow:0 10px 30px rgba(0,0,0,.15);
+      --radius:18px;
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg-teal-1),var(--bg-teal-2));
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin-inline:auto}
+
+    /* Util */
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      background:var(--accent);color:#fff;
+      padding:1rem 1.6rem;border-radius:999px;font-weight:700;
+      box-shadow:var(--shadow);transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.2)}
+    .btn.outline{
+      background:transparent;border:2px solid #fff;color:#fff;box-shadow:none
+    }
+    .pill{display:inline-block;background:rgba(255,255,255,.18);color:#fff;padding:.6rem 1.2rem;border-radius:999px;font-weight:600;backdrop-filter:blur(4px)}
+    .grid{display:grid;gap:2rem}
+    .fade-up{opacity:0;transform:translateY(18px);animation:fadeUp .7s .05s both}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;background:rgba(11,35,48,.55);
+      backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)
+    }
+    .nav{
+      display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;color:#fff
+    }
+    .brand{
+      display:flex;align-items:center;gap:.8rem;font-weight:800;letter-spacing:.5px
+    }
+    .brand .logo{
+      width:40px;height:40px;border-radius:12px;background:#fff;
+      display:grid;place-items:center;color:var(--accent);box-shadow:var(--shadow)
+    }
+    nav a{
+      color:#e9fdff;margin-left:1.6rem;font-weight:600;opacity:.9;position:relative
+    }
+    nav a:hover{opacity:1}
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:#fff;transition:width .25s ease
+    }
+    nav a:hover::after{width:100%}
+    .nav-cta{margin-left:1.2rem}
+
+    /* Hero */
+    .hero{
+      position:relative;color:#fff;isolation:isolate
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;z-index:-1;
+      background:
+        linear-gradient(180deg,rgba(11,35,48,.0) 0%, rgba(11,35,48,.25) 60%, rgba(11,35,48,.32) 100%),
+        url('assets/hero-van.jpg') center/cover no-repeat;
+      opacity:.9;
+    }
+    .hero-wrap{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;
+      padding:clamp(3rem,6vw,6rem) 0;
+    }
+    .hero h1{
+      font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.05;margin:.6rem 0 .8rem;font-weight:800;letter-spacing:.5px
+    }
+    .hero p{color:#e6fbff;max-width:60ch;margin:1rem 0 1.6rem}
+    .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+    .hero-card{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+      padding:1.4rem;border-radius:var(--radius);backdrop-filter:blur(8px)
+    }
+    .hero-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+    .hero-list li{display:flex;align-items:center;gap:.6rem}
+    .hero-list .bx{font-size:1.4rem}
+
+    /* About */
+    section{padding:clamp(3rem,6vw,6rem) 0}
+    .card{
+      background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1.4rem,2.4vw,2rem)
+    }
+    .section-title{
+      font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.2rem;color:#08313e
+    }
+    .muted{color:var(--muted)}
+
+    /* Services */
+    .services-grid{
+      grid-template-columns:repeat(12,1fr)
+    }
+    .service{
+      grid-column:span 6;
+      background:#ffffff;border:1px solid #e8f5f7;border-radius:20px;padding:1.6rem;
+      display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:flex-start;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease
+    }
+    .service:hover{transform:translateY(-6px);box-shadow:0 16px 45px rgba(0,0,0,.12);border-color:#d7eef2}
+    .service .icon{
+      width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#eafcff,#d8fbff);color:var(--accent);
+      box-shadow:inset 0 0 0 2px rgba(13,180,201,.12)
+    }
+    .service h3{font-size:1.2rem;margin-bottom:.25rem}
+    .service p{color:#5a7a86;font-size:.98rem}
+
+    /* Contact */
+    .contact{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:stretch
+    }
+    .contact .info{
+      display:grid;gap:1rem
+    }
+    .info-row{
+      display:flex;align-items:center;gap:.9rem;
+      padding:1rem;border:1px dashed #cfe8ec;border-radius:14px;background:#fff
+    }
+    .info-row .bx{font-size:1.4rem;color:var(--accent)}
+    .contact .map{
+      border-radius:20px;overflow:hidden;border:1px solid #e4f2f5;min-height:280px
+    }
+
+    /* Footer */
+    footer{
+      background:var(--bg-deep);color:#cbe7ee;padding:2rem 0;margin-top:2rem
+    }
+    .foot{
+      display:flex;gap:2rem;align-items:center;justify-content:space-between;flex-wrap:wrap
+    }
+    .foot .links a{margin-right:1rem;opacity:.9}
+    .foot .links a:hover{opacity:1;text-decoration:underline}
+    .tagline{
+      display:flex;align-items:center;gap:.6rem;color:#8be9f6;font-weight:700
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-wrap{grid-template-columns:1fr;gap:2rem}
+      .contact{grid-template-columns:1fr}
+      .service{grid-column:span 12}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo"><i class='bx bxs-bug'></i></div>
+        <span>Vaibhav Pest Control</span>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a class="btn nav-cta" href="tel:+919975691005"><i class='bx bxs-phone-call'></i> Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-wrap">
+      <div class="fade-up">
+        <span class="pill">Industrial Pest Control Services</span>
+        <h1>VAIBHAV <span style="opacity:.9;font-weight:700">PEST CONTROL</span></h1>
+        <p>Trusted, compliant, and results-driven pest management for factories, warehouses, offices, and residential premises—delivered by certified professionals with safe, eco-friendly solutions.</p>
+        <div class="cta-row">
+          <a href="tel:+919975691005" class="btn"><i class='bx bxs-phone-call'></i> Call Now</a>
+          <a href="#services" class="btn outline">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-card fade-up">
+        <strong>Why choose us?</strong>
+        <ul class="hero-list">
+          <li><i class='bx bxs-badge-check'></i> Govt. approved chemicals</li>
+          <li><i class='bx bxs-shield-alt-2'></i> Safety-first protocols</li>
+          <li><i class='bx bxs-time-five'></i> Quick response time</li>
+          <li><i class='bx bxs-hot'></i> Odourless options</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container card fade-up">
+      <h2 class="section-title">About Us</h2>
+      <p class="muted">
+        Vaibhav Pest Control provides comprehensive pest management for industrial, commercial, and residential clients across Pune and beyond.
+        Our trained technicians use advanced equipment and certified products to ensure long-lasting protection against pests—while prioritizing
+        safety, hygiene, and minimal disruption to your operations.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title" style="color:#fff">Our Services</h2>
+      <div class="grid services-grid">
+        <!-- Cockroach -->
+        <article class="service fade-up">
+          <div class="icon"><i class='bx bxs-bug'></i></div>
+          <div>
+            <h3>Cockroach & Ant Control</h3>
+            <p>Gel baiting + residual spray treatments targeting nests and hotspots with safe, long-acting formulations.</p>
+          </div>
+        </article>
+        <!-- Rodent -->
+        <article class="service fade-up" style="animation-delay:.05s">
+          <div class="icon"><i class='bx bxs-cat'></i></div>
+          <div>
+            <h3>Rodent Management</h3>
+            <p>Integrated trapping, bait stations, and proofing to eliminate and prevent rats & mice around premises.</p>
+          </div>
+        </article>
+        <!-- Termite -->
+        <article class="service fade-up" style="animation-delay:.1s">
+          <div class="icon"><i class='bx bxs-tree'></i></div>
+          <div>
+            <h3>Termite Treatment</h3>
+            <p>Pre & post-construction anti-termite barriers and drilling/injection methods with warranty options.</p>
+          </div>
+        </article>
+        <!-- Mosquito -->
+        <article class="service fade-up" style="animation-delay:.15s">
+          <div class="icon"><i class='bx bxs-hot'></i></div>
+          <div>
+            <h3>Mosquito Control</h3>
+            <p>Larviciding + ULV fogging to break breeding cycles and reduce disease-carrying populations.</p>
+          </div>
+        </article>
+        <!-- Bedbug -->
+        <article class="service fade-up" style="animation-delay:.2s">
+          <div class="icon"><i class='bx bxs-bed'></i></div>
+          <div>
+            <h3>Bed Bug Solutions</h3>
+            <p>Intensive, room-safe treatments with follow-ups to eradicate bed bugs across furnishings & cracks.</p>
+          </div>
+        </article>
+        <!-- Sanitization -->
+        <article class="service fade-up" style="animation-delay:.25s">
+          <div class="icon"><i class='bx bxs-spray-can'></i></div>
+          <div>
+            <h3>Disinfection & Sanitization</h3>
+            <p>Hospital-grade sanitization plans for offices, plants, and housing societies—on-demand or AMC.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact">
+      <div class="info card fade-up">
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="info-row">
+          <i class='bx bxs-user'></i>
+          <div><strong>Vaibhav Khond</strong><br><span class="muted">Owner</span></div>
+        </div>
+
+        <a class="info-row" href="tel:+919975691005">
+          <i class='bx bxs-phone-call'></i>
+          <div><strong>+91 99756 91005</strong><br><span class="muted">Tap to call</span></div>
+        </a>
+
+        <a class="info-row" href="tel:+919975860901">
+          <i class='bx bxs-phone-call'></i>
+          <div><strong>+91 99758 60901</strong><br><span class="muted">Alternate number</span></div>
+        </a>
+
+        <a class="info-row" href="mailto:vaibhavkhond1005@gmail.com">
+          <i class='bx bxs-envelope'></i>
+          <div><strong>vaibhavkhond1005@gmail.com</strong><br><span class="muted">Email us</span></div>
+        </a>
+
+        <a class="info-row" target="_blank" href="https://maps.google.com/?q=Vaibhav%20Tea%20Suppliers,%20999,%20Balajinagar,%20Medankarwadi,%20Chakan,%20Tal.%20Khed,%20Pune%20410501">
+          <i class='bx bxs-map'></i>
+          <div>
+            <strong>C/o. Vaibhav Tea Suppliers, 999, Balajinagar, Medankarwadi, Chakan, Tal. Khed, Pune 410501</strong>
+            <br><span class="muted">Open in Google Maps</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="map fade-up">
+        <!-- Simple embeddable map (replace with your own if needed) -->
+        <iframe
+          title="Office Location"
+          src="https://maps.google.com/maps?q=Chakan%20Pune&t=&z=12&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container foot">
+      <div class="tagline"><i class='bx bxs-shield-alt-2'></i> STAY SAFE – CALL THE EXPERTS TODAY</div>
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <a aria-label="Call" href="tel:+919975691005" class="btn" style="padding:.7rem 1.1rem"><i class='bx bxs-phone-call'></i></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
